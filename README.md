@@ -1,6 +1,4 @@
 
-
-````md
 # 🚀 TelcoAI – Website Telco dengan Rekomendasi AI (Flask + Machine Learning)
 
 TelcoAI adalah aplikasi web Telco berbasis **Python Flask** yang terintegrasi dengan **Machine Learning** untuk memberikan **rekomendasi paket otomatis** berdasarkan profil user seperti *device brand* dan *monthly spend*.
