@@ -237,9 +237,3 @@ Tabel utama:
 * `users`
 * `products`
 * `transactions`
-
----
-
-
-Tinggal bilang aja: **“bang, lanjut upgrade README”** 😎🔥
-```
