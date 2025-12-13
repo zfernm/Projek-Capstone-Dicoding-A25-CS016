@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Topup Saldo - TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 420px;">
+
+        <h3 class="text-center fw-bold text-primary mb-3">Topup Saldo</h3>
+        <p class="text-center text-muted mb-4">
+            Isi saldo Anda untuk membeli paket data, telepon, atau SMS.
+        </p>
+
+        <form action="{{ url_for('user.topup') }}" method="POST">
+
+            <!-- Nominal Topup -->
+            <div class="mb-3">
+                <label for="amount" class="form-label fw-semibold">Nominal Topup (Rp)</label>
+                <input type="number" name="amount" id="amount" class="form-control"
+                       placeholder="Contoh: 50000" min="1000" required>
+                <small class="text-muted">Minimal topup Rp 1.000</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2">
+                Topup Sekarang
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                Kembali ke Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

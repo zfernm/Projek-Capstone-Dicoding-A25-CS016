@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Home - TelcoAI{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="p-5 mb-4 bg-white shadow-sm rounded-3">
+    <div class="container py-5">
+        <h1 class="display-5 fw-bold text-primary">
+            Selamat Datang di TelcoAI
+        </h1>
+        <p class="col-md-8 fs-5 mt-3">
+            Nikmati paket data, telepon, dan SMS dengan harga terjangkau,
+            jaringan luas, dan layanan fleksibel sesuai kebutuhan Anda.
+            Dilengkapi rekomendasi paket cerdas berbasis AI.
+        </p>
+
+        <div class="mt-4">
+            <a href="{{ url_for('main.products') }}" class="btn btn-primary btn-lg me-2">
+                Lihat Produk
+            </a>
+
+            {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('auth.register_user') }}" class="btn btn-outline-primary btn-lg">
+                Daftar Sekarang
+            </a>
+            {% else %}
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-success btn-lg">
+                Dashboard Anda
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- FITUR SECTION -->
+<div class="container my-5">
+    <h2 class="text-center fw-bold mb-4">Layanan Unggulan Kami</h2>
+
+    <div class="row g-4">
+
+        <!-- Fitur 1 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <h4 class="fw-bold text-primary">Paket Lengkap</h4>
+                    <p class="mt-2">
+                        Pilih berbagai paket data, telepon, SMS, dan combo yang fleksibel
+                        sesuai gaya hidup digital Anda.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fitur 2 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <h4 class="fw-bold text-primary">Rekomendasi AI</h4>
+                    <p class="mt-2">
+                        Sistem cerdas menyarankan paket terbaik berdasarkan kebutuhan
+                        dan perangkat Anda. Hemat lebih banyak!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fitur 3 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <h4 class="fw-bold text-primary">Transaksi Mudah</h4>
+                    <p class="mt-2">
+                        Topup saldo, beli paket, dan cek riwayat transaksi kapan saja.
+                        Semua dari satu dashboard.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- WHY US SECTION -->
+<div class="container my-5">
+    <div class="p-5 bg-white shadow-sm rounded-3">
+        <h2 class="fw-bold text-center mb-4">Mengapa Memilih TelcoAI?</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 text-center">
+                <h5 class="fw-bold">Harga Terjangkau</h5>
+                <p>Paket kompetitif untuk semua segmen pengguna, mulai dari pelajar hingga profesional.</p>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <h5 class="fw-bold">Jaringan Luas & Stabil</h5>
+                <p>Menjangkau seluruh Indonesia, cocok untuk streaming, gaming, dan kebutuhan harian lainnya.</p>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <h5 class="fw-bold">Dukungan 24/7</h5>
+                <p>Tim support siap membantu kapan pun Anda membutuhkan bantuan.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

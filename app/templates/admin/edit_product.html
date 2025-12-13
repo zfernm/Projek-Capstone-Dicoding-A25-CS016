@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Produk - Admin TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-primary mb-1">Edit Produk</h1>
+            <p class="text-muted mb-0">
+                Ubah detail paket yang sudah terdaftar di sistem.
+            </p>
+        </div>
+        <div>
+            <a href="{{ url_for('admin.manage_products') }}" class="btn btn-outline-secondary btn-sm">
+                Kembali ke Kelola Produk
+            </a>
+        </div>
+    </div>
+
+    <!-- FORM EDIT PRODUK -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">Detail Produk</h5>
+
+                    <form action="{{ url_for('admin.edit_product', product_id=product.id) }}" method="POST">
+
+                        <!-- Nama -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Produk</label>
+                            <input type="text" name="name" class="form-control"
+                                   value="{{ product.name }}" required>
+                        </div>
+
+                        <!-- Kategori -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Kategori</label>
+                            <select name="category" class="form-select" required>
+                                <option value="data"   {% if product.category == 'data' %}selected{% endif %}>Data</option>
+                                <option value="voice"  {% if product.category == 'voice' %}selected{% endif %}>Telepon</option>
+                                <option value="sms"    {% if product.category == 'sms' %}selected{% endif %}>SMS</option>
+                                <option value="combo"  {% if product.category == 'combo' %}selected{% endif %}>Combo</option>
+                            </select>
+                        </div>
+
+                        <!-- Harga -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Harga (Rp)</label>
+                            <input type="number" name="price" class="form-control"
+                                   value="{{ product.price }}" min="0" required>
+                        </div>
+
+                        <!-- Deskripsi -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Deskripsi</label>
+                            <textarea name="description" class="form-control" rows="3"
+                                      placeholder="Deskripsikan paket secara singkat">{{ product.description }}</textarea>
+                        </div>
+
+                        <!-- Status Aktif -->
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="is_active"
+                                   id="is_active"
+                                   {% if product.is_active %}checked{% endif %}>
+                            <label class="form-check-label" for="is_active">
+                                Produk Aktif
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Simpan Perubahan
+                        </button>
+                        <a href="{{ url_for('admin.manage_products') }}" class="btn btn-outline-secondary ms-2">
+                            Batal
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

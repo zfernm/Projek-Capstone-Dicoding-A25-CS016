@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Riwayat Transaksi - TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-primary mb-1">Riwayat Transaksi</h1>
+            <p class="text-muted mb-0">
+                Daftar topup saldo dan pembelian paket yang pernah Anda lakukan.
+            </p>
+        </div>
+        <div>
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                Kembali ke Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            {% if transactions|length == 0 %}
+                <p class="text-muted mb-0">
+                    Belum ada transaksi. Silakan mulai dengan topup saldo atau membeli paket.
+                </p>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Waktu</th>
+                                <th scope="col">Jenis</th>
+                                <th scope="col">Produk</th>
+                                <th scope="col">Nominal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for trx in transactions %}
+                                <tr>
+                                    <td>{{ trx.timestamp }}</td>
+                                    <td>
+                                        {% if trx.type == 'topup' %}
+                                            <span class="badge bg-success">Topup</span>
+                                        {% elif trx.type == 'purchase' %}
+                                            <span class="badge bg-primary">Pembelian</span>
+                                        {% else %}
+                                            {{ trx.type }}
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if trx.product %}
+                                            {{ trx.product.name }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        Rp {{ "{:,.0f}".format(trx.amount) }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

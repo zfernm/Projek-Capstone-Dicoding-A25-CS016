@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Register User - TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 500px;">
+
+        <h3 class="text-center fw-bold text-primary mb-3">Registrasi Akun</h3>
+        <p class="text-center text-muted mb-4">
+            Daftar dan mulai gunakan layanan TelcoAI sekarang.
+        </p>
+
+        <form action="{{ url_for('auth.register_user') }}" method="POST">
+
+            <!-- Nama Lengkap -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nama Lengkap</label>
+                <input type="text" class="form-control" name="full_name"
+                       placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Alamat Email</label>
+                <input type="email" class="form-control" name="email"
+                       placeholder="contoh@mail.com" required>
+            </div>
+
+            <!-- Device Brand -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Device Brand</label>
+                <select class="form-select" name="device_brand" required>
+                    <option value="" disabled selected>Pilih device Anda</option>
+                    <option>Realme</option>
+                    <option>Vivo</option>
+                    <option>Xiaomi</option>
+                    <option>Apple</option>
+                    <option>Huawei</option>
+                    <option>Samsung</option>
+                    <option>Oppo</option>
+                    <option>Infinix</option>
+                </select>
+            </div>
+
+            <!-- Monthly Spend -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Monthly Spend (Rp)</label>
+                <input type="number" class="form-control" name="monthly_spend"
+                       placeholder="Contoh: 200000" required>
+                <small class="text-muted">Masukkan rata-rata pengeluaran paket Anda per bulan.</small>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control" name="password"
+                       placeholder="Minimal 6 karakter" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+            <small class="text-muted">Sudah punya akun?</small><br>
+            <a href="{{ url_for('auth.login_user') }}" class="fw-semibold">
+                Login di sini
+            </a>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="text-center">
+            <a href="{{ url_for('auth.login_admin') }}" class="btn btn-warning btn-sm">
+                Login Admin
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

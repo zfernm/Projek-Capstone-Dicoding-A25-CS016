@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Semua Transaksi - Admin TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-primary mb-1">Semua Transaksi</h1>
+            <p class="text-muted mb-0">
+                Daftar seluruh transaksi topup dan pembelian paket oleh user.
+            </p>
+        </div>
+        <div>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm me-2">
+                Kembali ke Dashboard
+            </a>
+            <a href="{{ url_for('admin.manage_products') }}" class="btn btn-outline-secondary btn-sm">
+                Kelola Produk
+            </a>
+        </div>
+    </div>
+
+    <!-- TABEL TRANSAKSI -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            {% if transactions|length == 0 %}
+                <p class="text-muted mb-0">
+                    Belum ada transaksi yang tercatat.
+                </p>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Waktu</th>
+                                <th scope="col">User</th>
+                                <th scope="col">Jenis</th>
+                                <th scope="col">Produk</th>
+                                <th scope="col">Nominal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for trx in transactions %}
+                                <tr>
+                                    <!-- Waktu -->
+                                    <td style="white-space: nowrap;">
+                                        {{ trx.timestamp }}
+                                    </td>
+
+                                    <!-- User -->
+                                    <td>
+                                        {% if trx.user %}
+                                            <div class="fw-semibold">
+                                                {{ trx.user.full_name }}
+                                            </div>
+                                            <div class="text-muted small">
+                                                {{ trx.user.email }}
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- Jenis -->
+                                    <td>
+                                        {% if trx.type == 'topup' %}
+                                            <span class="badge bg-success">Topup</span>
+                                        {% elif trx.type == 'purchase' %}
+                                            <span class="badge bg-primary">Pembelian</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ trx.type }}</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- Produk -->
+                                    <td>
+                                        {% if trx.product and trx.type == 'purchase' %}
+                                            {{ trx.product.name }}
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- Nominal -->
+                                    <td>
+                                        Rp {{ "{:,.0f}".format(trx.amount) }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

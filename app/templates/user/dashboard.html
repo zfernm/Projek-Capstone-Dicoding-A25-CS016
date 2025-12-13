@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard User - TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="fw-bold text-primary mb-3">Dashboard User</h5>
+
+                    <!-- Info User -->
+                    <div class="mb-3">
+                        <p class="mb-1 fw-semibold">{{ user.full_name }}</p>
+                        <p class="mb-1 text-muted small">{{ user.email }}</p>
+                        <p class="mb-0 small">
+                            Device: <strong>{{ user.device_brand }}</strong><br>
+                            Monthly Spend: <strong>Rp {{ "{:,.0f}".format(user.monthly_spend) }}</strong>
+                        </p>
+                    </div>
+
+                    <hr>
+
+                    <!-- Saldo -->
+                    <div class="mb-3">
+                        <p class="mb-1 text-muted small">Saldo Anda</p>
+                        <p class="fs-4 fw-bold text-success">
+                            Rp {{ "{:,.0f}".format(user.balance or 0) }}
+                        </p>
+                    </div>
+
+                    <a href="{{ url_for('user.topup') }}" class="btn btn-primary w-100 mb-2">
+                        Topup Saldo
+                    </a>
+
+                    <!-- Menu Sidebar -->
+                    <div class="list-group mt-3">
+                        <a href="{{ url_for('user.dashboard') }}" class="list-group-item list-group-item-action active">
+                            Dashboard
+                        </a>
+                        <a href="{{ url_for('user.topup') }}" class="list-group-item list-group-item-action">
+                            Topup Saldo
+                        </a>
+                        <a href="{{ url_for('user.transactions') }}" class="list-group-item list-group-item-action">
+                            Riwayat Transaksi
+                        </a>
+                        <a href="{{ url_for('auth.logout') }}" class="list-group-item list-group-item-action text-danger">
+                            Logout
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-md-9">
+
+            <!-- SECTION: REKOMENDASI & PRODUK -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h4 class="fw-bold text-primary mb-0">Paket Tersedia</h4>
+                    <small class="text-muted">
+                        Paket dengan label <span class="badge bg-warning text-dark">Rekomendasi AI</span>
+                        disarankan berdasarkan profil Anda.
+                    </small>
+                </div>
+
+                {% if products|length == 0 %}
+                    <div class="alert alert-info">
+                        Belum ada produk aktif yang tersedia saat ini.
+                    </div>
+                {% else %}
+                    <div class="row g-4">
+                        {% for p in products %}
+                            <div class="col-md-6">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-body d-flex flex-column">
+
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="card-title fw-bold mb-0">{{ p.name }}</h5>
+
+                                            {% if recommended_ids and p.id in recommended_ids %}
+                                                <span class="badge bg-warning text-dark ms-2">
+                                                    Rekomendasi AI
+                                                </span>
+                                            {% endif %}
+                                        </div>
+
+                                        <p class="mb-1">
+                                            <span class="badge bg-primary-subtle text-primary border border-primary">
+                                                {{ p.category|capitalize }}
+                                            </span>
+                                        </p>
+
+                                        <p class="card-text text-muted mt-2">
+                                            {{ p.description }}
+                                        </p>
+
+                                        <p class="mt-auto mb-3 fw-semibold fs-5">
+                                            Rp {{ "{:,.0f}".format(p.price) }}
+                                        </p>
+
+                                        <form action="{{ url_for('user.buy_product', product_id=p.id) }}" method="post">
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                Beli Sekarang
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- SECTION: RIWAYAT TRANSAKSI -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="fw-bold text-primary mb-3">Riwayat Transaksi</h4>
+
+                    {% if transactions|length == 0 %}
+                        <p class="text-muted mb-0">
+                            Belum ada transaksi. Silakan mulai dengan topup saldo atau membeli paket.
+                        </p>
+                    {% else %}
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">Waktu</th>
+                                        <th scope="col">Jenis</th>
+                                        <th scope="col">Produk</th>
+                                        <th scope="col">Nominal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for trx in transactions %}
+                                        <tr>
+                                            <td>{{ trx.timestamp }}</td>
+                                            <td>
+                                                {% if trx.type == 'topup' %}
+                                                    <span class="badge bg-success">Topup</span>
+                                                {% elif trx.type == 'purchase' %}
+                                                    <span class="badge bg-primary">Pembelian</span>
+                                                {% else %}
+                                                    {{ trx.type }}
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if trx.product %}
+                                                    {{ trx.product.name }}
+                                                {% else %}
+                                                    -
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                Rp {{ "{:,.0f}".format(trx.amount) }}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

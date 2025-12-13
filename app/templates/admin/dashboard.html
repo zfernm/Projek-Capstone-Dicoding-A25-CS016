@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin - TelcoAI{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-danger mb-1">Dashboard Admin</h1>
+            <p class="text-muted mb-0">
+                Ringkasan aktivitas pengguna, produk, dan transaksi.
+            </p>
+        </div>
+        <div class="text-end">
+            <a href="{{ url_for('admin.manage_products') }}" class="btn btn-outline-primary btn-sm me-2">
+                Kelola Produk
+            </a>
+            <a href="{{ url_for('admin.all_transactions') }}" class="btn btn-outline-secondary btn-sm me-2">
+                Semua Transaksi
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm">
+                Logout Admin
+            </a>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total User -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total User Terdaftar</p>
+                    <h3 class="fw-bold">{{ total_users }}</h3>
+                    <p class="text-muted small mb-0">
+                        Jumlah akun pengguna yang telah terdaftar di sistem.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Produk Aktif -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Produk Aktif</p>
+                    <h3 class="fw-bold">{{ total_products_active }}</h3>
+                    <p class="text-muted small mb-0">
+                        Paket data, telepon, SMS, dan combo yang saat ini tersedia.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Transaksi -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Transaksi</p>
+                    <h3 class="fw-bold">{{ total_transactions }}</h3>
+                    <p class="text-muted small mb-0">
+                        Gabungan topup saldo dan pembelian paket oleh semua user.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INFO SECTION -->
+    <div class="row g-4">
+
+        <!-- Panduan Singkat -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold text-primary mb-3">Panduan Singkat Admin</h5>
+                    <ul class="mb-0">
+                        <li>Gunakan menu <strong>Kelola Produk</strong> untuk menambah, mengubah, atau menonaktifkan paket.</li>
+                        <li>Buka <strong>Semua Transaksi</strong> untuk memantau aktivitas pembelian dan topup user.</li>
+                        <li>Pastikan produk aktif selalu relevan dengan kebutuhan pengguna dan kebijakan bisnis.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catatan Sistem -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold text-primary mb-3">Catatan Sistem</h5>
+                    <p class="text-muted">
+                        Dashboard ini merupakan tampilan ringkas kondisi sistem TelcoAI.
+                        Untuk analisis lebih mendalam, admin dapat menambahkan grafik atau laporan khusus
+                        pada tahap pengembangan selanjutnya.
+                    </p>
+                    <p class="text-muted mb-0">
+                        Pastikan hanya pihak berwenang yang memiliki akses ke akun admin untuk menjaga
+                        keamanan data pengguna dan integritas sistem.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

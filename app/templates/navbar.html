@@ -1,0 +1,127 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+    <div class="container">
+
+        <!-- Logo / Brand -->
+        <a class="navbar-brand fw-bold" href="{{ url_for('main.home') }}">
+            Telco<span class="text-primary">AI</span>
+        </a>
+
+        <!-- Toggle for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAV CONTENT -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- LEFT MENU -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.home') }}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.about') }}">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.products') }}">Produk</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.faq') }}">FAQ</a>
+                </li>
+
+            </ul>
+
+            <!-- RIGHT MENU -->
+            <ul class="navbar-nav">
+
+                {# ==============================
+                   ADMIN LOGIN
+                   ============================== #}
+                {% if session.get('is_admin') %}
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-danger" href="{{ url_for('admin.dashboard') }}">
+                            Dashboard Admin
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.manage_products') }}">
+                            Kelola Produk
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin.all_transactions') }}">
+                            Semua Transaksi
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger btn-sm ms-2"
+                           href="{{ url_for('auth.logout') }}">
+                           Logout
+                        </a>
+                    </li>
+
+                {# ==============================
+                   USER LOGIN
+                   ============================== #}
+                {% elif current_user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-primary" href="{{ url_for('user.dashboard') }}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('user.topup') }}">
+                            Topup Saldo
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger btn-sm ms-2"
+                           href="{{ url_for('auth.logout') }}">
+                           Logout
+                        </a>
+                    </li>
+
+                {# ==============================
+                   BELUM LOGIN
+                   ============================== #}
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary btn-sm me-2"
+                           href="{{ url_for('auth.login_user') }}">
+                           Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-primary btn-sm"
+                           href="{{ url_for('auth.register_user') }}">
+                           Register
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-warning btn-sm"
+                           href="{{ url_for('auth.login_admin') }}">
+                           Admin Login
+                        </a>
+                    </li>
+
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

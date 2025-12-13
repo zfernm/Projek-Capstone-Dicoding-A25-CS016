@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: telco_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword123
+      MYSQL_DATABASE: telco_db
+      MYSQL_USER: telco_admin
+      MYSQL_PASSWORD: TelcoPass123!
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  web:
+    build: .
+    container_name: telco_web
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      # config.py akan baca ini
+      MYSQL_HOST: db
+      MYSQL_USER: telco_admin
+      MYSQL_PASSWORD: TelcoPass123!
+      MYSQL_DB: telco_db
+      SECRET_KEY: "super-secret-key-telco-docker"
+    ports:
+      - "5000:5000"
+    # Kalau mau hot-reload (untuk dev), bisa mount code lokal:
+    # volumes:
+    #   - .:/app
+
+volumes:
+  db_data:
