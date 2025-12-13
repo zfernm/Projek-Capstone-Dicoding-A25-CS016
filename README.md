@@ -1,8 +1,4 @@
-Siap 😎
-Ini aku bikinin **`README.md` versi rapi, profesional, dan cocok buat GitHub / portfolio**, sudah disesuaikan sama **project TelcoAI kamu + Docker + ML**.
-Tinggal **copy–paste** aja ke `readme.md`.
 
----
 
 ````md
 # 🚀 TelcoAI – Website Telco dengan Rekomendasi AI (Flask + Machine Learning)
